@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ესეები ეროვნულიებისთვის</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* Body */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #181818;
+  color: #e0e0e0;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  transition: background 0.5s, color 0.5s;
+  scroll-behavior: smooth;
+}
+
+/* Animated blurred background */
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,0,0,0.2), transparent 40%),
+              radial-gradient(circle at 70% 70%, rgba(0,0,255,0.2), transparent 40%);
+  filter: blur(200px);
+  animation: moveBackground 30s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveBackground {
+  0% { transform: translate(0,0) rotate(0deg); }
+  50% { transform: translate(50px,50px) rotate(180deg); }
+  100% { transform: translate(0,0) rotate(360deg); }
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(17,17,17,0.9);
+  color: #f2f2f2;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: box-shadow 0.5s, transform 0.5s;
+}
+
+header:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+  transform: translateY(-2px);
+}
+
+h1 { margin: 0; font-size: 2rem; }
+
+/* Theme toggle */
+#theme-toggle {
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: transform 0.3s;
+}
+
+#theme-toggle:hover { transform: rotate(20deg); }
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Each question */
+.question {
+  background: rgba(31,31,31,0.7);
+  padding: 1.2rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.question:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+  background: rgba(37,37,37,0.85);
+}
+
+.question a {
+  text-decoration: none;
+  color: #4da6ff;
+  font-weight: 600;
+  transition: color 0.4s;
+}
+
+.question a:hover { color: #80c1ff; }
+
+/* Dark theme */
+body.dark {
+  background: #0a0a0a;
+  color: #e5e5e5;
+}
+
+body.dark .question { background: rgba(50,50,50,0.6); }
+
+/* Adaptive */
+@media (max-width: 768px) {
+  h1 { font-size: 1.6rem; }
+  .question { min-height: 60px; padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ესეები ეროვნულიებისთვის</h1>
+  <div id="theme-toggle" title="Toggle Dark/Light Theme">🌙</div>
+</header>
+
+<div class="container" id="essay-list"></div>
+
+<script>
+// List of 80 essays
+const essays = [
+"1. Top sports players are paid too much",
+"2. Fast food is a good alternative to cooking for yourself",
+"3. Being physically active is very important",
+"4. Watching films is a good way to relax",
+"5. Online shopping is really popular these days",
+"6. Student exchange programs provide numerous benefits",
+"7. Technology in the classroom enhances the learning experience",
+"8. Recent technological developments have greatly changed our ways of life in a positive way",
+"9. As well as making money, businesses also have social responsibilities",
+"10. These days, people often change their professions",
+"11. It is a good idea to take a year off between finishing school and starting university",
+"12. Learning from mistakes is essential for personal growth",
+"13. Many students choose to attend schools or universities outside their home countries",
+"14. It is important to protect natural habitats and wildlife",
+"15. Many people have joined social media recently",
+"16. These days, there are a lot of ads on social media",
+"17. Being able to speak several foreign languages is an advantage these days",
+"18. Extracurricular activities are as important as academic classes",
+"19. These days, people often change their professions",
+"20. There is a lot young people can teach older people",
+"21. These days mountain holidays are becoming popular",
+"22. Some companies sponsor sports as a way to advertise themselves",
+"23. These days as increasing number of people are choosing to have cosmetic surgery to improve their appearance",
+"24. Sporting events bring people closer together",
+"25. Student years are tough yet sweet",
+"26. Listening to music while working or studying is very effective",
+"27. Big cities need more parks and gardens",
+"28. Many young people decide to work while studying at university",
+"29. Physical education should be mandatory in schools",
+"30. Volunteering helps young people develop essential life skills",
+"31. University students should participate in internships",
+"32. Encouraging reading from a young age benefits students",
+"33. It is essential to know how to provide first aid",
+"34. Educational trips broaden students' horizons",
+"35. Career counseling should be available to all students",
+"36. If public transportation is free, very few people will use their own cars",
+"37. Cities need more bike lanes",
+"38. Villages need more entertainment places for young people",
+"39. Villages offer few job opportunities to young people",
+"40. Many people believe that change in life is necessary",
+"41. Many people believe that learning never stops",
+"42. Financial literacy should be included in the curriculum",
+"43. Mental health education should be included in schools",
+"44. Having a university education is not necessary for achieving success",
+"45. People who take risks are successful",
+"46. These days teenagers do not watch TV anymore",
+"47. Having friends/having people around you who like you is important",
+"48. Many young people prefer to attend a live music concert or performance",
+"49. Many young people have a role model in life",
+"50. Alcohol use continues to decline among teenagers",
+"51. These days fewer teens are smoking cigarettes",
+"52. People need more awareness of environmental problems",
+"53. Celebrities have a huge influence on teenagers",
+"54. Many young people find it difficult to decide on a career",
+"55. Developing communication skills in youth is very important",
+"56. Developing teamwork skills in youth is very important",
+"57. Many people decide to travel with a tour guide",
+"58. Nowadays there has been a rise in using digital books",
+"59. Participation in student government helps young people develop leadership skills",
+"60. The best place to celebrate a birthday is home",
+"61. It is not essential to have a teacher when one wants to learn something new",
+"62. Many people seek advice on the internet",
+"63. Many young people decide to watch movies online",
+"64. One can have a happy family life and a successful career at the same time",
+"65. Students should be grouped by ability in schools",
+"66. These days a lot of people decide to buy a package holiday",
+"67. Food delivery service is really popular these days",
+"68. Mobile apps have made our daily lives easier",
+"69. Climate change is primarily caused by human activities",
+"70. It is important to buy local produce",
+"71. Many young people spend a huge amount of money for a school leaving party",
+"72. Teenagers are too young to teach other people about anything",
+"73. Students should have the freedom to choose their curriculum",
+"74. Some parents teach their children at home rather than sending them to school",
+"75. Everyone should be taught the history of their own country",
+"76. Hard work is the key to success",
+"77. AI has made many people's lives easier",
+"78. Preserving the country's historical sites is very important",
+"79. More and more young people are studying computer sciences these days",
+"80. Many people believe that this is the best time to live ever"
+];
+
+const container = document.getElementById("essay-list");
+essays.forEach((title,i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  div.innerHTML = `<a href="essay${i+1}.html">${title}</a>`;
+  container.appendChild(div);
+});
+
+// Theme toggle with sound
+const themeToggle = document.getElementById('theme-toggle');
+const toggleSound = new Audio('toggle.mp3'); // Подставь свою мелодию
+
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  themeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+  toggleSound.play().catch(()=>{});
+});
+
+// Супер-плавный скролл
+let targetScroll = window.scrollY;
+let currentScroll = window.scrollY;
+
+function smoothScroll() {
+  currentScroll += (targetScroll - currentScroll) * 0.1;
+  window.scrollTo(0, currentScroll);
+  requestAnimationFrame(smoothScroll);
+}
+
+window.addEventListener('wheel', e => {
+  targetScroll += e.deltaY;
+  targetScroll = Math.max(0, Math.min(targetScroll, document.body.scrollHeight - window.innerHeight));
+  e.preventDefault();
+}, { passive: false });
+
+smoothScroll();
+</script>
+</body>
+</html>
